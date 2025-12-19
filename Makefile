@@ -7,6 +7,8 @@ help:
 init:
 	@cp .env.dev .env.dev.local
 	@sed -i "s/LOCAL_UID=.*/LOCAL_UID=$(local_uid)/" .env.dev.local
+	@$(docker_command_prefix) up --build -d
+	@$(docker_command_prefix) exec php composer install
 
 .PHONY: pull ### Pull required docker images
 pull:

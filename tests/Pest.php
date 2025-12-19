@@ -1,12 +1,11 @@
 <?php
 declare(strict_types=1);
 
-use Tests\TestCase;
+use Tests\WebTestCase;
 
 pest()
-    ->extend(TestCase::class)
-    ->in('Feature/Controller');
-
+    ->extend(WebTestCase::class)
+    ->in('Feature');
 /*
 |--------------------------------------------------------------------------
 | Expectations

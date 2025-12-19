@@ -1,0 +1,18 @@
+
+### Get and save vehicle id
+GET {{ host }}/health-check
+Content-Type: application/json
+
+> {%
+    client.test("Request executed successfully", function () {
+        client.assert(response.status === 200, "Response status is not 200")
+    })
+    client.test("Response content-type is json", function () {
+        const type = response.contentType.mimeType
+        client.assert(type === "application/json", `Expected 'application/json' but received '${type}'`)
+    })
+    let data = JSON.parse(response.body)
+
+    client.assert('status' in data)
+    client.assert(data.status === 'ok')
+%}

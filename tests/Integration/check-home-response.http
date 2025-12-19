@@ -1,0 +1,17 @@
+
+### Get and save vehicle id
+GET {{ host }}/hello-world
+Content-Type: application/json
+
+> {%
+    client.test("Request executed successfully", function () {
+        client.assert(response.status === 200, "Response status is not 200")
+    })
+    client.test("Response content-type is json", function () {
+        const type = response.contentType.mimeType
+        client.assert(type === "application/json", `Expected 'application/json' but received '${type}'`)
+    })
+
+    let data = response.body
+    client.assert(data.toLowerCase() === 'hello world')
+%}
