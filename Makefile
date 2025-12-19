@@ -7,6 +7,8 @@ help:
 init:
 	@cp .env.dev .env.dev.local
 	@sed -i "s/LOCAL_UID=.*/LOCAL_UID=$(local_uid)/" .env.dev.local
+	@$(docker_command_prefix) up --build -d
+	@$(docker_command_prefix) exec php composer install
 
 .PHONY: pull ### Pull required docker images
 pull:
@@ -31,6 +33,10 @@ ps:
 .PHONY: exec ### Check docker containers status
 exec:
 	@$(docker_command_prefix) exec -it php sh
+
+.PHONY: test ### Run tests
+test:
+	@$(docker_command_prefix) exec php vendor/bin/pest --compact --fail-on-warning --fail-on-risky --profile
 
 
 .DEFAULT_GOAL := help
