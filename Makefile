@@ -32,6 +32,10 @@ ps:
 exec:
 	@$(docker_command_prefix) exec -it php sh
 
+.PHONY: test ### Run tests
+test:
+	@$(docker_command_prefix) exec php vendor/bin/pest --compact --fail-on-warning --fail-on-risky --profile
+
 
 .DEFAULT_GOAL := help
 local_uid := $(shell id -u)
