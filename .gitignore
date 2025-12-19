@@ -1,4 +1,9 @@
+# IDE
 .idea
 
+# Auto-generated
 /vendor/
 /var/
+
+# Local files
+.env.*.local

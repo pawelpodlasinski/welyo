@@ -1,0 +1,13 @@
+services:
+
+  nginx:
+    build:
+      context: .
+      dockerfile: .docker/nginx/Dockerfile
+      target: base
+
+  php:
+    build:
+      context: .
+      dockerfile: .docker/php/Dockerfile
+      target: base

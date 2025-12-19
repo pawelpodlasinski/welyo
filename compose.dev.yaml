@@ -1,0 +1,36 @@
+services:
+
+  nginx:
+    env_file:
+      - .env.dev.local
+    build:
+      context: .
+      dockerfile: .docker/nginx/Dockerfile
+      args:
+        APP_ENV: dev
+    depends_on:
+      php:
+        condition: service_started
+    ports:
+      - '8080:80'
+    volumes:
+      - .:/app
+    networks:
+      - backend
+
+  php:
+    env_file:
+      - .env.dev.local
+    build:
+      context: .
+      dockerfile: .docker/php/Dockerfile
+      target: ${PHP_BUILD_TARGET}
+      args:
+        USER_ID: ${LOCAL_UID}
+    volumes:
+      - .:/app
+    networks:
+      - backend
+
+networks:
+  backend:
