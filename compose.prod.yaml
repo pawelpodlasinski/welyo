@@ -1,0 +1,11 @@
+services:
+
+  nginx:
+    # image pass as argument from docker registry
+    image: nginx:latest
+    user: www-data
+
+  php:
+    # image pass as argument from docker registry
+    image: php:8.3-fpm-alpine
+    user: www-data
