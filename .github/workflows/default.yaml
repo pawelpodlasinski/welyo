@@ -82,7 +82,7 @@ jobs:
           COMMIT_SHA=${GITHUB_SHA::8}
           docker build \
             --build-arg HELLO_MESSAGE="Hello from GitHub Actions" \
-            -t $IMAGE_NAME:$COMMIT_SHA .docker/php/Dockerfile
+            -t $IMAGE_NAME:$COMMIT_SHA -f .docker/php/Dockerfile .
 
       - name: Push Docker image
         run: |
