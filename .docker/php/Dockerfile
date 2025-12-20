@@ -6,6 +6,9 @@ RUN mkdir -m 0777 -p /app/var/
 
 WORKDIR /app
 
+STOPSIGNAL SIGQUIT
+EXPOSE map[9000/tcp:{}]
+
 
 FROM base AS builder
 
