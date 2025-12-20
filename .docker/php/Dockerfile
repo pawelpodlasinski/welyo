@@ -18,6 +18,9 @@ FROM builder AS prod
 COPY . /app
 RUN composer install
 
+ARG HELLO_MESSAGE
+ENV HELLO_MESSAGE=${HELLO_MESSAGE}
+
 ## Remove composer binary
 RUN rm /usr/local/bin/composer
 

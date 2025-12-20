@@ -8,6 +8,7 @@ services:
       dockerfile: .docker/nginx/Dockerfile
       args:
         APP_ENV: dev
+        HELLO_MESSAGE: ${HELLO_MESSAGE}
     depends_on:
       php:
         condition: service_started
