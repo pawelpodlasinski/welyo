@@ -38,9 +38,9 @@ exec:
 test:
 	@$(docker_command_prefix) exec php vendor/bin/pest --compact --fail-on-warning --fail-on-risky --profile
 
-.PHONY: analyze ### Run static analyze
+.PHONY: analyze ### Run static code analyze
 analyze:
-	@$(docker_command_prefix) exec php vendor/bin/phpstan
+	@$(docker_command_prefix) exec php vendor/bin/phpstan analyse
 	@$(docker_command_prefix) exec php vendor/bin/psalm
 	@$(docker_command_prefix) exec php vendor/bin/phpcs src
 
