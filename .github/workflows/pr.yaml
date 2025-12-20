@@ -1,0 +1,52 @@
+name: Default ci
+on:
+  pull_request:
+
+jobs:
+  php-tester:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: intl
+          coverage: none
+          tools: composer:v2
+
+      - name: Validate composer.json
+        run: composer validate --strict
+
+      - name: Cache Composer dependencies
+        uses: actions/cache@v4
+        with:
+          path: vendor
+          key: composer-${{ runner.os }}-${{ hashFiles('composer.lock') }}
+          restore-keys: composer-${{ runner.os }}-
+
+      - name: Install dependencies
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Run PHP_CodeSniffer
+        run: vendor/bin/phpcs src
+
+      - name: Run PHPStan
+        run: vendor/bin/phpstan analyse
+
+      - name: Run Psalm
+        run: vendor/bin/psalm --no-progress
+
+      - name: Run Pest
+        run: vendor/bin/pest
+
+      - name: Set success/fail variable
+        if: failure()
+        run: echo "RESULT >> fail"
+
+      - name: Set success variable
+        if: success()
+        run: echo "RESULT >> success"
