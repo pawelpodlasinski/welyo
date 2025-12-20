@@ -34,9 +34,15 @@ ps:
 exec:
 	@$(docker_command_prefix) exec -it php sh
 
-.PHONY: test ### Run tests
+.PHONY: test ### Run pest tests
 test:
 	@$(docker_command_prefix) exec php vendor/bin/pest --compact --fail-on-warning --fail-on-risky --profile
+
+.PHONY: analyze ### Run static analyze
+analyze:
+	@$(docker_command_prefix) exec php vendor/bin/phpstan
+	@$(docker_command_prefix) exec php vendor/bin/psalm
+	@$(docker_command_prefix) exec php vendor/bin/phpcs src
 
 
 .DEFAULT_GOAL := help

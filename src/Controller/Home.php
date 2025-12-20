@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App\Controller;
@@ -7,12 +8,12 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\Routing\Attribute\Route;
 
-class Home extends AbstractController
+/** @psalm-suppress UnusedClass */
+final class Home extends AbstractController
 {
     public function __construct(
-        private readonly string $helloMessage,
-    )
-    {
+        private readonly string $helloMessage
+    ) {
     }
 
     #[Route(path: '/hello-world', name: 'helloWorld', methods: ['GET'])]
