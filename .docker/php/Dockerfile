@@ -2,12 +2,15 @@ ARG PHP_VERSION=8.3-fpm-alpine
 
 FROM php:${PHP_VERSION} AS base
 
+RUN apk add --no-cache icu-dev \
+    && docker-php-ext-install intl
+
 RUN mkdir -m 0777 -p /app/var/
 
 WORKDIR /app
 
 STOPSIGNAL SIGQUIT
-EXPOSE map[9000/tcp:{}]
+EXPOSE 9000
 
 
 FROM base AS builder
@@ -21,7 +24,7 @@ FROM builder AS prod
 COPY . /app
 RUN composer install
 
-ARG HELLO_MESSAGE
+ARG HELLO_MESSAGE='Hello world'
 ENV HELLO_MESSAGE=${HELLO_MESSAGE}
 
 ## Remove composer binary
